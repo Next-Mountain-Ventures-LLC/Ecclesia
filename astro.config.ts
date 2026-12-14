@@ -7,6 +7,16 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: process.env.SITE_URL || "https://ecclesia.ntmt.dev",
   integrations: [react()],
+  // The separate gathering and leader pages were retired; send old links to the homepage gatherings.
+  redirects: {
+    "/gatherings": "/#gatherings",
+    "/midtown": "/#gatherings",
+    "/southwest": "/#gatherings",
+    "/youth": "/#gatherings",
+    "/leaders/james-sarah-johnson": "/#gatherings",
+    "/leaders/michael-lisa-rodriguez": "/#gatherings",
+    "/leaders/marcus-wilson": "/#gatherings",
+  },
   vite: {
     plugins: [tailwindcss()],
     build: {
