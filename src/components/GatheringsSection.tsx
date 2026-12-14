@@ -1,15 +1,13 @@
 import React from "react";
 
-// Each gathering card shows a real map of the part of Tulsa it meets in.
-// The maps are centered on the general area only, never on a host's home.
-const MAPS_EMBED_KEY = "AIzaSyBFw0Qbyq9zTFTd-tUY6dZWTgaQzuU17R8";
+// Each gathering card shows a real OpenStreetMap map of the part of Tulsa it meets in.
+// The maps cover the general area only, never a host's home.
 
 type Gathering = {
   name: string;
   area: string;
   description: string;
-  center: string; // "lat,lng" for the map's center
-  zoom: number;
+  bbox: string; // "minLon,minLat,maxLon,maxLat" for the map's area
   tint: string; // background shown behind the map and as the offset card
 };
 
@@ -19,8 +17,7 @@ const gatherings: Gathering[] = [
     area: "Midtown Tulsa",
     description:
       "Our original gathering located in the heart of Midtown Tulsa. We share a meal together, study Scripture, pray, and build deep connections.",
-    center: "36.1335,-95.9620",
-    zoom: 13,
+    bbox: "-95.9950,36.1200,-95.9290,36.1470",
     tint: "bg-primary-200",
   },
   {
@@ -28,8 +25,7 @@ const gatherings: Gathering[] = [
     area: "Southwest Tulsa",
     description:
       "Our Southwest Tulsa gathering is a family-focused community that emphasizes fellowship and practical applications of faith.",
-    center: "36.0950,-96.0150",
-    zoom: 12,
+    bbox: "-96.0750,36.0725,-95.9550,36.1175",
     tint: "bg-secondary-200",
   },
   {
@@ -37,8 +33,7 @@ const gatherings: Gathering[] = [
     area: "South Tulsa",
     description:
       "Our newest gathering, meeting in South Tulsa. Like all of our gatherings, we share a meal together, study Scripture, and pray.",
-    center: "36.0350,-95.9250",
-    zoom: 12,
+    bbox: "-95.9850,36.0125,-95.8650,36.0575",
     tint: "bg-primary-200",
   },
   {
@@ -46,14 +41,13 @@ const gatherings: Gathering[] = [
     area: "locations around Tulsa",
     description:
       "Our youth-focused gathering creates space for teens and young adults to connect, ask questions, and grow in their faith together.",
-    center: "36.1300,-95.9700",
-    zoom: 11,
+    bbox: "-96.0900,36.0850,-95.8500,36.1750",
     tint: "bg-accent-200",
   },
 ];
 
 function GatheringMap({ gathering }: { gathering: Gathering }) {
-  const src = `https://www.google.com/maps/embed/v1/view?key=${MAPS_EMBED_KEY}&center=${gathering.center}&zoom=${gathering.zoom}&maptype=roadmap`;
+  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(gathering.bbox)}&layer=mapnik`;
 
   return (
     <div className={`relative h-48 overflow-hidden ${gathering.tint}`}>
@@ -61,7 +55,6 @@ function GatheringMap({ gathering }: { gathering: Gathering }) {
         src={src}
         title={`Map of ${gathering.area}`}
         loading="lazy"
-        referrerPolicy="no-referrer-when-downgrade"
         className="absolute inset-0 h-full w-full border-0 pointer-events-none"
         style={{ filter: "grayscale(0.6) sepia(0.25) contrast(0.95)" }}
         aria-hidden="true"
