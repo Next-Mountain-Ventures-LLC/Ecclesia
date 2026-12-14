@@ -6,6 +6,7 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
+    phone: "",
     message: "",
     formType: "join",
     form_name: "Join Gathering Form",
@@ -48,6 +49,7 @@ export default function ContactSection() {
         subject: subject,
         name: formData.name,
         email: formData.email,
+        phone: formData.phone,
         gathering: formData.gathering,
         message: formData.message,
         form_name: formData.form_name,
@@ -66,6 +68,7 @@ export default function ContactSection() {
           ...prev,
           name: "",
           email: "",
+          phone: "",
           message: "",
           gathering: ""
         }));
@@ -196,6 +199,22 @@ export default function ContactSection() {
                 />
               </div>
 
+              <div>
+                <label htmlFor="phone" className="block text-sm font-medium text-gray-700 mb-1">
+                  Phone <span className="font-normal text-gray-500">(optional)</span>
+                </label>
+                <input
+                  type="tel"
+                  id="phone"
+                  name="phone"
+                  autoComplete="tel"
+                  inputMode="tel"
+                  value={formData.phone}
+                  onChange={handleInputChange}
+                  className="w-full px-3 py-2 border border-primary-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-accent-500 focus:border-transparent"
+                />
+              </div>
+
               {formType === "join" && (
                 <div>
                   <label htmlFor="gathering" className="block text-sm font-medium text-gray-700 mb-1">
@@ -211,6 +230,7 @@ export default function ContactSection() {
                     <option value="" disabled>Choose a gathering...</option>
                     <option value="midtown">Midtown Gathering</option>
                     <option value="southwest">Southwest Gathering</option>
+                    <option value="south-tulsa">South Tulsa Gathering</option>
                     <option value="youth">Youth Gathering</option>
                   </select>
                 </div>
