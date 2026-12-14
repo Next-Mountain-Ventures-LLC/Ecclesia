@@ -1,13 +1,13 @@
 import React from "react";
 
-// Each gathering card shows a real OpenStreetMap map of the part of Tulsa it meets in.
-// The maps cover the general area only, never a host's home.
+// Each gathering card shows a static image of a real map (OpenStreetMap data) of the
+// part of Tulsa it meets in, toned to match the site. Areas only, never a host's home.
 
 type Gathering = {
   name: string;
   area: string;
   description: string;
-  bbox: string; // "minLon,minLat,maxLon,maxLat" for the map's area
+  map: string; // map image in /public/maps
   tint: string; // background shown behind the map and as the offset card
 };
 
@@ -17,7 +17,7 @@ const gatherings: Gathering[] = [
     area: "Midtown Tulsa",
     description:
       "Our original gathering located in the heart of Midtown Tulsa. We share a meal together, study Scripture, pray, and build deep connections.",
-    bbox: "-95.9950,36.1200,-95.9290,36.1470",
+    map: "/maps/midtown-tulsa-map.webp",
     tint: "bg-primary-200",
   },
   {
@@ -25,7 +25,7 @@ const gatherings: Gathering[] = [
     area: "Southwest Tulsa",
     description:
       "Our Southwest Tulsa gathering is a family-focused community that emphasizes fellowship and practical applications of faith.",
-    bbox: "-96.0750,36.0725,-95.9550,36.1175",
+    map: "/maps/southwest-tulsa-map.webp",
     tint: "bg-secondary-200",
   },
   {
@@ -33,7 +33,7 @@ const gatherings: Gathering[] = [
     area: "South Tulsa",
     description:
       "Our newest gathering, meeting in South Tulsa. Like all of our gatherings, we share a meal together, study Scripture, and pray.",
-    bbox: "-95.9850,36.0125,-95.8650,36.0575",
+    map: "/maps/south-tulsa-map.webp",
     tint: "bg-primary-200",
   },
   {
@@ -41,31 +41,31 @@ const gatherings: Gathering[] = [
     area: "locations around Tulsa",
     description:
       "Our youth-focused gathering creates space for teens and young adults to connect, ask questions, and grow in their faith together.",
-    bbox: "-96.0900,36.0850,-95.8500,36.1750",
+    map: "/maps/youth-tulsa-map.webp",
     tint: "bg-accent-200",
   },
 ];
 
 function GatheringMap({ gathering }: { gathering: Gathering }) {
-  const src = `https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(gathering.bbox)}&layer=mapnik`;
-
   return (
     <div className={`relative h-48 overflow-hidden ${gathering.tint}`}>
-      <iframe
-        src={src}
-        title={`Map of ${gathering.area}`}
+      <img
+        src={gathering.map}
+        alt={`Map of ${gathering.area}`}
+        width={1200}
+        height={400}
         loading="lazy"
-        className="absolute inset-0 h-full w-full border-0 pointer-events-none"
-        style={{ filter: "grayscale(0.6) sepia(0.25) contrast(0.95)" }}
-        aria-hidden="true"
-        tabIndex={-1}
+        decoding="async"
+        className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
       />
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-black shadow-lg">
+        <div className="flex h-20 w-20 items-center justify-center rounded-full bg-black shadow-lg transition-transform duration-300 group-hover:scale-110">
           <img src="/logo_no_bg_nw_82885400.png" alt="" className="w-14 h-auto invert" />
         </div>
       </div>
-      <span className="sr-only">{`${gathering.name} meets in ${gathering.area}`}</span>
+      <span className="absolute bottom-1 right-2 text-[9px] leading-none text-primary-800/50 pointer-events-none">
+        © OpenStreetMap contributors
+      </span>
     </div>
   );
 }
