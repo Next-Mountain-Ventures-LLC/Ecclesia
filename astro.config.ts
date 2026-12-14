@@ -5,7 +5,7 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || "https://ecclesia.ntmt.dev",
+  site: process.env.SITE_URL || "https://ecclesiatulsa.com",
   integrations: [react()],
   // The separate gathering and leader pages were retired; send old links to the homepage gatherings.
   redirects: {
